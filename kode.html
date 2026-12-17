@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Go Diet - Analisis Gizi & Visual BMI</title>
+  <meta name="description" content="Kalkulator Indeks Massa Tubuh (IMT), target kalori harian, dan panduan Isi Piringku standar Kemenkes RI.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%23ffffff'/%3E%3Cpath d='M55 30 C44 28,38 17,41 11 C49 12,57 19,55 30 Z' fill='%2322c55e'/%3E%3Cpath d='M59 35 C60 27,62 20,67 14' stroke='%2316a34a' stroke-width='4.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M58 35 C42 29,26 39,24 58' stroke='%2322c55e' stroke-width='5.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M86 48 C95 62,92 84,77 95 C66 103,50 104,38 97' stroke='%23f97316' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='76' cy='37' r='7.5' fill='%2310b981'/%3E%3Cpath d='M61 52 Q49 48 42 56 M67 51 Q78 55 88 45 M62 67 L74 74 L68 91 M56 68 Q48 82 33 95' stroke='%2310b981' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M69 47 C72 52,68 63,62 72 L54 68 C58 60,61 52,64 46 Z' fill='%2310b981'/%3E%3Cpath d='M16 66 C18 79,29 85,42 79 C49 76,54 69,55 61 C47 64,37 64,29 60 C23 57,19 60,16 66 Z' fill='%2322c55e'/%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -29,8 +30,9 @@
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center space-x-3">
         <!-- WADAH LOGO GO DIET -->
-        <!-- Jika ingin memakai file PNG asli dari Google Drive, ganti tag <svg>...</svg> di bawah dengan:
-             <img src="https://drive.google.com/thumbnail?id=ID_FILE_ANDA&sz=w200" alt="Logo Go Diet" class="w-full h-full object-contain" /> -->
+        <!-- Jika ingin memakai file gambar asli, upload file bernama logo.png ke repository GitHub Anda,
+             lalu ganti blok <svg>...</svg> di bawah dengan:
+             <img src="logo.png" alt="Logo Go Diet" class="w-full h-full object-contain" /> -->
         <div class="w-12 h-12 bg-white rounded-xl p-1 shadow-sm flex items-center justify-center shrink-0 overflow-hidden">
           <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Go Diet">
             <defs>
@@ -44,24 +46,19 @@
                 <stop offset="100%" stop-color="#f95738"/>
               </linearGradient>
             </defs>
-            <!-- Daun & tangkai apel -->
             <path d="M55 30 C44 28,38 17,41 11 C49 12,57 19,55 30 Z" fill="url(#gdGreen)"/>
             <path d="M44 16 C48 20,51 24,53 28" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.7"/>
             <path d="M59 35 C60 27,62 20,67 14" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-            <!-- Kontur apel kiri (hijau) & aksen dalam (oranye) -->
             <path d="M58 35 C42 29,26 39,24 58" stroke="url(#gdGreen)" stroke-width="5.5" stroke-linecap="round" fill="none"/>
             <path d="M60 35 C63 32,67 31,70 31" stroke="url(#gdGreen)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
             <path d="M33 56 C32 45,39 39,48 39" stroke="url(#gdOrange)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-            <!-- Kontur apel kanan & bawah (oranye) -->
             <path d="M86 48 C95 62,92 84,77 95 C66 103,50 104,38 97" stroke="url(#gdOrange)" stroke-width="6" stroke-linecap="round" fill="none"/>
-            <!-- Siluet pelari -->
             <circle cx="76" cy="37" r="7.5" fill="url(#gdGreen)"/>
             <path d="M61 52 Q49 48 42 56" stroke="url(#gdGreen)" stroke-width="5.5" stroke-linecap="round" fill="none"/>
             <path d="M67 51 Q78 55 88 45" stroke="url(#gdGreen)" stroke-width="5.5" stroke-linecap="round" fill="none"/>
             <path d="M69 47 C72 52,68 63,62 72 L54 68 C58 60,61 52,64 46 Z" fill="url(#gdGreen)"/>
             <path d="M62 67 L74 74 L68 91" stroke="url(#gdGreen)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             <path d="M56 68 Q48 82 33 95" stroke="url(#gdGreen)" stroke-width="6.5" stroke-linecap="round" fill="none"/>
-            <!-- Pita daun + panah progres -->
             <path d="M16 66 C11 58,19 53,21 55 C19 60,24 63,29 60 C37 64,47 64,55 61 C54 69,49 76,42 79 C29 85,18 79,16 66 Z" fill="url(#gdGreen)"/>
             <path d="M29 74 L46 66 M40 65 L47 65.5 L44 72" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
           </svg>
@@ -70,7 +67,7 @@
           <h1 class="text-xl font-extrabold tracking-tight leading-tight">
             <span class="italic text-emerald-300">Go</span> <span>diet</span>
           </h1>
-          <p class="text-teal-100 text-xs">Kalkulator Gizi & BMI Standar Kemenkes RI</p>
+          <p class="text-teal-100 text-xs">Kalkulator Gizi &amp; BMI Standar Kemenkes RI</p>
         </div>
       </div>
       <nav class="flex bg-teal-800 p-1 rounded-xl text-xs font-semibold shrink-0">
@@ -95,12 +92,12 @@
 
         <form id="calcForm" onsubmit="event.preventDefault(); runCalculation();" class="space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nama / Label (Opsional)</label>
+            <label for="nama" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nama / Label (Opsional)</label>
             <input type="text" id="nama" placeholder="Contoh: Pengukuran Hari Ini" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-teal-500 outline-none">
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tanggal</label>
+            <label for="tanggal" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tanggal</label>
             <input type="date" id="tanggal" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-teal-500 outline-none">
           </div>
 
@@ -118,21 +115,21 @@
 
           <div class="grid grid-cols-3 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Usia (thn)</label>
-              <input type="number" id="age" value="25" min="10" max="100" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-teal-500 outline-none">
+              <label for="age" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Usia (thn)</label>
+              <input type="number" id="age" value="25" min="10" max="100" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-teal-500 outline-none">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tinggi (cm)</label>
-              <input type="number" id="height" value="170" min="100" max="230" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-teal-500 outline-none">
+              <label for="height" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tinggi (cm)</label>
+              <input type="number" id="height" value="170" min="100" max="230" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-teal-500 outline-none">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Berat (kg)</label>
-              <input type="number" step="0.1" id="weight" value="70" min="20" max="250" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-teal-500 outline-none">
+              <label for="weight" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Berat (kg)</label>
+              <input type="number" step="0.1" id="weight" value="70" min="20" max="250" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-teal-500 outline-none">
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tingkat Aktivitas Fisik</label>
+            <label for="activity" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tingkat Aktivitas Fisik</label>
             <select id="activity" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none">
               <option value="1.2">Ringan Sekali (Duduk, Jarang Olahraga)</option>
               <option value="1.375" selected>Ringan (Olahraga 1-3 hari/minggu)</option>
@@ -142,7 +139,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Target Berat Badan</label>
+            <label for="goal" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Target Berat Badan</label>
             <select id="goal" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none">
               <option value="-500">Turun Berat Badan (-500 kcal/hari)</option>
               <option value="0" selected>Pertahankan Berat Badan (Ideal)</option>
@@ -150,7 +147,7 @@
             </select>
           </div>
 
-          <button type="button" id="calcBtn" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 mt-2 cursor-pointer">
+          <button type="submit" id="calcBtn" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 mt-2 cursor-pointer">
             <span>📊 Hitung Analisis Data</span>
           </button>
         </form>
@@ -168,8 +165,8 @@
           <p class="text-xs font-extrabold text-teal-800 tracking-wider uppercase mb-2">Indeks Massa Tubuh (IMT)</p>
           <p id="topBmiVal" class="text-5xl font-black text-teal-700 my-1">24.2</p>
           <div class="mt-2">
-            <span id="topBmiBadge" class="inline-block px-4 py-1.5 rounded-full text-xs font-black bg-amber-100 text-amber-800 border border-amber-200">
-              Berat Berlebih (Kelebihan BB Ringan)
+            <span id="topBmiBadge" class="inline-block px-4 py-1.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-200">
+              Normal (Gizi Baik)
             </span>
           </div>
         </div>
@@ -187,7 +184,7 @@
             👨
           </div>
           <p id="resGenderLabel" class="text-xs font-bold text-slate-500 uppercase tracking-widest">BMI untuk Laki-laki</p>
-          <h3 id="resCategoryText" class="text-2xl sm:text-3xl font-black text-amber-600 mt-1">Berat Berlebih</h3>
+          <h3 id="resCategoryText" class="text-2xl sm:text-3xl font-black text-emerald-600 mt-1">Normal (Gizi Baik)</h3>
 
           <div class="flex justify-center gap-6 text-xs text-slate-600 font-semibold mt-3 bg-slate-50 py-2 px-4 rounded-xl border border-slate-100 inline-flex">
             <span>Tinggi: <strong id="resHeightText" class="text-slate-900 font-bold">170 cm</strong></span>
@@ -223,7 +220,7 @@
 
         <div class="max-w-lg mx-auto bg-teal-50 p-4 rounded-2xl border border-teal-100 text-center space-y-1.5">
           <p class="text-[11px] font-extrabold text-teal-800 uppercase tracking-wider">Rekomendasi Kesehatan Kemenkes</p>
-          <p id="resAdviceText" class="text-xs font-bold text-slate-700">Utamakan pola hidup sehat dan perhatikan konsumsi makanan harian.</p>
+          <p id="resAdviceText" class="text-xs font-bold text-slate-700">Pertahankan pola makan gizi seimbang dan olahraga teratur.</p>
           <p class="text-[10px] text-slate-500 italic border-t border-teal-200 pt-1 mt-1">
             *Perhitungan berat badan ini cuma perhitungan semata sebagai acuan awal.
           </p>
@@ -258,7 +255,7 @@
                 <div class="flex items-center justify-center text-orange-900 text-center">🍎 Buah<br>(15%)</div>
               </div>
             </div>
-            <p class="text-[11px] text-slate-400 font-semibold mt-3 text-center">Piring dibagi 2: Separuh Makanan Pokok & Lauk, Separuh Sayur & Buah.</p>
+            <p class="text-[11px] text-slate-400 font-semibold mt-3 text-center">Piring dibagi 2: Separuh Makanan Pokok &amp; Lauk, Separuh Sayur &amp; Buah.</p>
           </div>
 
           <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -270,7 +267,7 @@
               <p class="text-xs font-semibold text-slate-700">Porsi: ~1,5 s.d 2 Centong Nasi</p>
               <p class="text-[11px] text-slate-500">Nasi merah, jagung, kentang, singkong.</p>
               <div class="mt-2 text-xs font-black text-amber-900 border-t border-amber-200 pt-1.5">
-                Target: <span id="piringKarboText" class="text-amber-700">~ 225 kcal</span>
+                Target: <span id="piringKarboText" class="text-amber-700">~ 236 kcal</span>
               </div>
             </div>
 
@@ -282,7 +279,7 @@
               <p class="text-xs font-semibold text-slate-700">Porsi: 1 Potong Ayam/Ikan + 1 Tahu/Tempe</p>
               <p class="text-[11px] text-slate-500">Ikan, dada ayam, telur, tahu, tempe.</p>
               <div class="mt-2 text-xs font-black text-red-900 border-t border-red-200 pt-1.5">
-                Target: <span id="piringProteinText" class="text-red-700">~ 116 kcal</span>
+                Target: <span id="piringProteinText" class="text-red-700">~ 122 kcal</span>
               </div>
             </div>
 
@@ -294,7 +291,7 @@
               <p class="text-xs font-semibold text-slate-700">Porsi: 1 Mangkuk Sedang Sayur</p>
               <p class="text-[11px] text-slate-500">Bayam, wortel, brokoli, kangkung.</p>
               <div class="mt-2 text-xs font-black text-emerald-900 border-t border-emerald-200 pt-1.5">
-                Target: <span id="piringSayurText" class="text-emerald-700">~ 225 kcal</span>
+                Target: <span id="piringSayurText" class="text-emerald-700">~ 236 kcal</span>
               </div>
             </div>
 
@@ -306,7 +303,7 @@
               <p class="text-xs font-semibold text-slate-700">Porsi: 1 Potong Pepaya / 1 Buah Pisang</p>
               <p class="text-[11px] text-slate-500">Pisang, pepaya, apel, jeruk, semangka.</p>
               <div class="mt-2 text-xs font-black text-orange-900 border-t border-orange-200 pt-1.5">
-                Target: <span id="piringBuahText" class="text-orange-700">~ 116 kcal</span>
+                Target: <span id="piringBuahText" class="text-orange-700">~ 122 kcal</span>
               </div>
             </div>
           </div>
@@ -314,7 +311,7 @@
 
         <div class="mt-6 flex flex-col sm:flex-row gap-3 border-t border-slate-100 pt-5">
           <button type="button" onclick="saveCurrentCalculation()" id="saveBtn" class="flex-1 bg-slate-900 hover:bg-black text-white font-bold py-3.5 rounded-xl text-xs transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
-            💾 Simpan Hasil Analisis Ini ke Google Sheets
+            💾 Simpan &amp; Lihat Riwayat
           </button>
           <button type="button" onclick="switchTab('inputTab')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 px-6 rounded-xl text-xs transition cursor-pointer">
             🔄 Hitung Ulang
@@ -329,12 +326,17 @@
       <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
           <div>
-            <h3 class="text-base font-bold text-slate-800">📋 Riwayat Analisis Gizi Pribadi</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Hanya menampilkan riwayat milik akun yang sedang aktif (<span id="activeAccountLabel" class="font-bold text-teal-700">memeriksa akun...</span>).</p>
+            <h3 class="text-base font-bold text-slate-800">📋 Riwayat Analisis Gizi</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Tersimpan secara lokal di browser perangkat ini (<span class="font-semibold text-teal-700">localStorage</span>).</p>
           </div>
-          <button type="button" onclick="loadHistoryData()" class="text-xs bg-teal-50 hover:bg-teal-100 text-teal-700 px-3.5 py-2 rounded-xl font-bold transition cursor-pointer w-fit">
-            🔄 Refresh Data
-          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="exportHistoryCSV()" class="text-xs bg-teal-50 hover:bg-teal-100 text-teal-700 px-3.5 py-2 rounded-xl font-bold transition cursor-pointer">
+              📥 Export CSV
+            </button>
+            <button type="button" onclick="clearAllHistory()" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-700 px-3.5 py-2 rounded-xl font-bold transition cursor-pointer">
+              🗑️ Hapus Semua
+            </button>
+          </div>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
@@ -352,7 +354,7 @@
             </thead>
             <tbody id="historyTable" class="divide-y divide-slate-100">
               <tr>
-                <td colspan="8" class="p-8 text-center text-slate-400">Belum ada riwayat tersimpan untuk akun ini.</td>
+                <td colspan="8" class="p-8 text-center text-slate-400">Belum ada riwayat tersimpan di browser ini.</td>
               </tr>
             </tbody>
           </table>
@@ -362,10 +364,14 @@
 
   </main>
 
+  <footer class="max-w-5xl mx-auto px-4 mt-8 text-center text-[11px] text-slate-400">
+    Go Diet &middot; Kalkulator Gizi &amp; BMI Standar Kemenkes RI
+  </footer>
+
   <script>
-    var currentCalcResult = {};
-    var accountHistory = [];
-    var currentAccountKey = "sesi_lokal";
+    var STORAGE_KEY = "godiet_history_v1";
+    var currentCalcResult = null;
+    var historyList = [];
 
     function setText(id, val) {
       var el = document.getElementById(id);
@@ -381,13 +387,17 @@
         .replace(/'/g, '&#39;');
     }
 
-    function getLocalStorageKey() {
-      return "godiet_history_" + currentAccountKey;
+    function getTodayLocal() {
+      var now = new Date();
+      var yyyy = now.getFullYear();
+      var mm = String(now.getMonth() + 1).padStart(2, '0');
+      var dd = String(now.getDate()).padStart(2, '0');
+      return yyyy + '-' + mm + '-' + dd;
     }
 
-    function readLocalCache() {
+    function readHistory() {
       try {
-        var raw = window.localStorage ? window.localStorage.getItem(getLocalStorageKey()) : null;
+        var raw = window.localStorage.getItem(STORAGE_KEY);
         var parsed = raw ? JSON.parse(raw) : [];
         return Array.isArray(parsed) ? parsed : [];
       } catch (e) {
@@ -395,35 +405,19 @@
       }
     }
 
-    function writeLocalCache(list) {
+    function writeHistory(list) {
       try {
-        if (window.localStorage) {
-          window.localStorage.setItem(getLocalStorageKey(), JSON.stringify(list));
-        }
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
       } catch (e) {}
     }
 
     function initApp() {
       var tglInput = document.getElementById('tanggal');
       if (tglInput && !tglInput.value) {
-        var now = new Date();
-        var yyyy = now.getFullYear();
-        var mm = String(now.getMonth() + 1).padStart(2, '0');
-        var dd = String(now.getDate()).padStart(2, '0');
-        tglInput.value = yyyy + '-' + mm + '-' + dd;
+        tglInput.value = getTodayLocal();
       }
-
-      var calcBtn = document.getElementById('calcBtn');
-      if (calcBtn) {
-        calcBtn.addEventListener('click', function(e) {
-          e.preventDefault();
-          runCalculation();
-        });
-      }
-
-      accountHistory = readLocalCache();
-      renderHistoryData(accountHistory);
-      loadHistoryData();
+      historyList = readHistory();
+      renderHistoryData(historyList);
     }
 
     if (document.readyState === 'loading') {
@@ -470,7 +464,6 @@
           calculateHealthParams();
           if (overlay) overlay.classList.add('hidden');
           switchTab('resultTab');
-          autoSaveCalculation();
         } catch (err) {
           if (overlay) overlay.classList.add('hidden');
           alert("Terjadi kesalahan hitung: " + err.message);
@@ -481,16 +474,16 @@
     function calculateHealthParams() {
       var genderEl = document.querySelector('input[name="gender"]:checked');
       var gender = genderEl ? genderEl.value : 'male';
-      var nama = (document.getElementById('nama') && document.getElementById('nama').value.trim()) || 'Pengukuran Umum';
-      var tanggal = (document.getElementById('tanggal') && document.getElementById('tanggal').value) || new Date().toISOString().split('T')[0];
-      var age = parseFloat(document.getElementById('age').value) || 25;
-      var height = parseFloat(document.getElementById('height').value) || 170;
-      var weight = parseFloat(document.getElementById('weight').value) || 70;
+      var nama = (document.getElementById('nama').value || '').trim() || 'Pengukuran Umum';
+      var tanggal = document.getElementById('tanggal').value || getTodayLocal();
+      var age = parseFloat(document.getElementById('age').value);
+      var height = parseFloat(document.getElementById('height').value);
+      var weight = parseFloat(document.getElementById('weight').value);
       var activity = parseFloat(document.getElementById('activity').value) || 1.375;
       var goal = parseFloat(document.getElementById('goal').value) || 0;
 
-      if (height <= 0 || weight <= 0) {
-        throw new Error("Tinggi badan dan berat badan harus lebih dari 0.");
+      if (isNaN(age) || age <= 0 || isNaN(height) || height <= 0 || isNaN(weight) || weight <= 0) {
+        throw new Error("Usia, tinggi badan, dan berat badan harus lebih dari 0.");
       }
 
       var heightM = height / 100;
@@ -531,12 +524,9 @@
         topBadge.className = "inline-block px-4 py-1.5 rounded-full text-xs font-black border " + catBadgeClass;
       }
 
-      var bmr = 0;
-      if (gender === 'male') {
-        bmr = 66.5 + (13.75 * weight) + (5.003 * height) - (6.75 * age);
-      } else {
-        bmr = 655.1 + (9.563 * weight) + (1.85 * height) - (4.676 * age);
-      }
+      var bmr = gender === 'male'
+        ? 66.5 + (13.75 * weight) + (5.003 * height) - (6.75 * age)
+        : 655.1 + (9.563 * weight) + (1.85 * height) - (4.676 * age);
 
       var tdee = Math.round((bmr * activity) + goal);
       setText('topCalVal', tdee);
@@ -569,19 +559,7 @@
       setText('piringBuahText', "~ " + Math.round(perMealCal * 0.17) + " kcal");
 
       currentCalcResult = {
-        tanggal: tanggal,
-        nama: nama,
-        gender: gender,
-        usia: age,
-        tb: height,
-        bb: weight,
-        imt: bmi,
-        statusGizi: catText,
-        kalori: tdee
-      };
-
-      accountHistory.unshift({
-        rowIndex: null,
+        id: Date.now(),
         tanggal: tanggal,
         nama: nama,
         gender: gender === 'male' ? 'Laki-laki' : 'Perempuan',
@@ -590,119 +568,29 @@
         bb: weight,
         imt: bmi,
         statusGizi: catText,
-        kalori: tdee,
-        isLocalOnly: true
-      });
-      writeLocalCache(accountHistory);
-      renderHistoryData(accountHistory);
-    }
+        kalori: tdee
+      };
 
-    function hasAppsScriptBackend() {
-      return typeof google !== 'undefined' && google.script && typeof google.script.run === 'object';
-    }
-
-    function autoSaveCalculation() {
-      if (!currentCalcResult.imt || !hasAppsScriptBackend()) return;
-
-      google.script.run
-        .withSuccessHandler(function(res) {
-          if (res && res.userKey) {
-            currentAccountKey = res.userKey;
-            setText('activeAccountLabel', res.userKey);
-          }
-          if (res && res.success && Array.isArray(res.history)) {
-            accountHistory = res.history;
-            writeLocalCache(accountHistory);
-            renderHistoryData(accountHistory);
-          }
-        })
-        .withFailureHandler(function() {
-          renderHistoryData(accountHistory);
-        })
-        .saveCalculationResult(currentCalcResult);
+      historyList.unshift(currentCalcResult);
+      writeHistory(historyList);
+      renderHistoryData(historyList);
     }
 
     function saveCurrentCalculation() {
-      if (!currentCalcResult.imt) {
+      if (!currentCalcResult) {
         alert("Silakan lakukan analisis data terlebih dahulu.");
+        switchTab('inputTab');
         return;
       }
 
-      if (!hasAppsScriptBackend()) {
-        writeLocalCache(accountHistory);
-        renderHistoryData(accountHistory);
-        switchTab('historyTab');
-        return;
+      var exists = historyList.some(function(item) { return item.id === currentCalcResult.id; });
+      if (!exists) {
+        historyList.unshift(currentCalcResult);
+        writeHistory(historyList);
+        renderHistoryData(historyList);
       }
 
-      var saveBtn = document.getElementById('saveBtn');
-      if (saveBtn) {
-        saveBtn.disabled = true;
-        saveBtn.innerText = 'Menyimpan ke Database...';
-      }
-
-      google.script.run
-        .withSuccessHandler(function(res) {
-          if (saveBtn) {
-            saveBtn.disabled = false;
-            saveBtn.innerText = '💾 Simpan Hasil Analisis Ini ke Google Sheets';
-          }
-          if (res && res.userKey) {
-            currentAccountKey = res.userKey;
-            setText('activeAccountLabel', res.userKey);
-          }
-          if (res && res.success) {
-            alert(res.message);
-            if (Array.isArray(res.history)) {
-              accountHistory = res.history;
-              writeLocalCache(accountHistory);
-              renderHistoryData(accountHistory);
-            }
-            switchTab('historyTab');
-          } else {
-            alert(res ? res.message : "Gagal menyimpan");
-          }
-        })
-        .withFailureHandler(function(err) {
-          if (saveBtn) {
-            saveBtn.disabled = false;
-            saveBtn.innerText = '💾 Simpan Hasil Analisis Ini ke Google Sheets';
-          }
-          alert('Terjadi kesalahan: ' + err.message);
-        })
-        .saveCalculationResult(currentCalcResult);
-    }
-
-    function loadHistoryData() {
-      var tableBody = document.getElementById('historyTable');
-      if (!tableBody) return;
-
-      if (!hasAppsScriptBackend()) {
-        setText('activeAccountLabel', currentAccountKey);
-        renderHistoryData(accountHistory);
-        return;
-      }
-
-      google.script.run
-        .withSuccessHandler(function(res) {
-          if (Array.isArray(res)) {
-            accountHistory = res;
-          } else if (res && Array.isArray(res.history)) {
-            accountHistory = res.history;
-            if (res.userKey) {
-              currentAccountKey = res.userKey;
-              setText('activeAccountLabel', res.userKey);
-            }
-          }
-          writeLocalCache(accountHistory);
-          renderHistoryData(accountHistory);
-        })
-        .withFailureHandler(function() {
-          setText('activeAccountLabel', currentAccountKey + ' (cache lokal)');
-          accountHistory = readLocalCache();
-          renderHistoryData(accountHistory);
-        })
-        .getCalculationHistory();
+      switchTab('historyTab');
     }
 
     function getStatusBadgeClass(status) {
@@ -717,12 +605,11 @@
       if (!tableBody) return;
 
       if (!Array.isArray(data) || data.length === 0) {
-        tableBody.innerHTML = '<tr><td colspan="8" class="p-8 text-center text-slate-400">Belum ada riwayat tersimpan untuk akun ini.</td></tr>';
+        tableBody.innerHTML = '<tr><td colspan="8" class="p-8 text-center text-slate-400">Belum ada riwayat tersimpan di browser ini.</td></tr>';
         return;
       }
 
       var html = data.map(function(row, idx) {
-        var rowIndexVal = (row.rowIndex !== null && row.rowIndex !== undefined) ? row.rowIndex : 'null';
         return '<tr class="hover:bg-slate-50 transition">' +
           '<td class="p-3.5 text-slate-600 whitespace-nowrap">' + escapeHtml(row.tanggal) + '</td>' +
           '<td class="p-3.5 font-semibold text-slate-800">' + escapeHtml(row.nama) + '</td>' +
@@ -732,7 +619,7 @@
           '<td class="p-3.5"><span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold border ' + getStatusBadgeClass(row.statusGizi) + '">' + escapeHtml(row.statusGizi) + '</span></td>' +
           '<td class="p-3.5 text-right font-bold text-slate-800 whitespace-nowrap">' + escapeHtml(row.kalori) + ' kcal</td>' +
           '<td class="p-3.5 text-center">' +
-            '<button type="button" onclick="deleteHistoryItem(' + idx + ', ' + rowIndexVal + ')" class="text-rose-600 hover:bg-rose-50 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer">Hapus</button>' +
+            '<button type="button" onclick="deleteHistoryItem(' + idx + ')" class="text-rose-600 hover:bg-rose-50 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer">Hapus</button>' +
           '</td>' +
         '</tr>';
       }).join('');
@@ -740,27 +627,54 @@
       tableBody.innerHTML = html;
     }
 
-    function deleteHistoryItem(index, rowIndex) {
-      if (rowIndex !== null && rowIndex !== undefined && hasAppsScriptBackend()) {
-        google.script.run
-          .withSuccessHandler(function(res) {
-            if (res && Array.isArray(res.history)) {
-              accountHistory = res.history;
-            } else {
-              accountHistory.splice(index, 1);
-            }
-            writeLocalCache(accountHistory);
-            renderHistoryData(accountHistory);
-          })
-          .withFailureHandler(function(err) {
-            alert('Gagal menghapus data: ' + err.message);
-          })
-          .deleteCalculationRow(rowIndex);
-      } else {
-        accountHistory.splice(index, 1);
-        writeLocalCache(accountHistory);
-        renderHistoryData(accountHistory);
+    function deleteHistoryItem(index) {
+      historyList.splice(index, 1);
+      writeHistory(historyList);
+      renderHistoryData(historyList);
+    }
+
+    function clearAllHistory() {
+      if (historyList.length === 0) return;
+      if (!confirm("Hapus semua riwayat pengukuran di browser ini?")) return;
+      historyList = [];
+      writeHistory(historyList);
+      renderHistoryData(historyList);
+    }
+
+    function exportHistoryCSV() {
+      if (historyList.length === 0) {
+        alert("Belum ada data riwayat untuk diexport.");
+        return;
       }
+
+      var csvCell = function(val) {
+        return '"' + String(val == null ? '' : val).replace(/"/g, '""') + '"';
+      };
+
+      var rows = [
+        ['Tanggal', 'Label/Nama', 'Gender', 'Usia (th)', 'Tinggi (cm)', 'Berat (kg)', 'IMT', 'Status Gizi', 'Target Kalori (kcal)']
+      ];
+
+      historyList.forEach(function(item) {
+        rows.push([
+          item.tanggal, item.nama, item.gender, item.usia,
+          item.tb, item.bb, item.imt, item.statusGizi, item.kalori
+        ]);
+      });
+
+      var csvContent = '\uFEFF' + rows.map(function(r) {
+        return r.map(csvCell).join(',');
+      }).join('\n');
+
+      var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'riwayat-go-diet.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     }
   </script>
 </body>
